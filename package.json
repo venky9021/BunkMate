@@ -1,0 +1,20 @@
+{
+  "name": "attendance-calculator",
+  "version": "1.0.0",
+  "description": "BunkMate - A modern student attendance calculator and bunk planner",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

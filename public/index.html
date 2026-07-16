@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BunkMate - Modern Attendance Calculator & Bunk Planner</title>
+  <meta name="description" content="Calculate exactly how many classes you can skip (bunk) or must attend consecutively to maintain your target attendance percentage. Simple, modern, and instant.">
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- App Container -->
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-container">
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <span class="logo-text">Bunk<span class="highlight">Mate</span></span>
+      </div>
+      
+      <!-- Theme Switcher -->
+      <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark/light mode">
+        <!-- Sun Icon (visible in dark mode) -->
+        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- Moon Icon (visible in light mode) -->
+        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="calculator-grid">
+        
+        <!-- Inputs Card -->
+        <section class="card input-card">
+          <div class="card-header">
+            <h2>Calculate Your Limit</h2>
+            <p class="subtitle">Enter your details to plan your academic attendance.</p>
+          </div>
+          
+          <form id="calc-form" onsubmit="return false;">
+            <!-- Conducted Classes -->
+            <div class="input-group">
+              <label for="conducted-input">Total Classes Conducted</label>
+              <div class="input-wrapper">
+                <input type="number" id="conducted-input" min="0" step="1" placeholder="e.g. 50" required>
+                <div class="input-badge">conducted</div>
+              </div>
+            </div>
+
+            <!-- Attended Classes -->
+            <div class="input-group">
+              <label for="attended-input">Total Classes Attended</label>
+              <div class="input-wrapper">
+                <input type="number" id="attended-input" min="0" step="1" placeholder="e.g. 42" required>
+                <div class="input-badge">attended</div>
+              </div>
+              <span class="error-msg" id="validation-error" role="alert"></span>
+            </div>
+
+            <!-- Target Percentage Selector -->
+            <div class="input-group">
+              <label>Required Attendance Target</label>
+              <div class="pill-selector" role="radiogroup" aria-label="Required Attendance Percentage">
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="65">65%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="70">70%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="true" data-value="75">75%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="80">80%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="85">85%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="90">90%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="95">95%</button>
+                <button type="button" class="pill-btn" role="radio" aria-checked="false" data-value="100">100%</button>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-row">
+              <button type="button" id="reset-btn" class="btn btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                </svg>
+                Reset
+              </button>
+              <button type="submit" id="lets-go-btn" class="btn btn-primary">
+                Let's Go
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Results Card -->
+        <section id="results-card" class="card results-card initial-hidden">
+          <div class="card-header">
+            <h2>Your Analysis</h2>
+            <div class="status-badge" id="status-badge">Safe Zone</div>
+          </div>
+
+          <!-- Prompt/Instruction when empty or loading -->
+          <div id="results-prompt" class="results-prompt">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <p>Enter conducted and attended classes above to calculate your status.</p>
+          </div>
+
+          <!-- Output Content -->
+          <div id="results-content" class="results-content hidden">
+            <!-- Circular/Dial percentage display -->
+            <div class="percentage-display-wrapper">
+              <div class="percentage-radial">
+                <svg class="radial-svg" viewBox="0 0 100 100">
+                  <circle class="radial-bg" cx="50" cy="50" r="42"></circle>
+                  <circle class="radial-fill" id="radial-progress-fill" cx="50" cy="50" r="42"></circle>
+                </svg>
+                <div class="radial-text">
+                  <span id="current-percent-num" class="percent-num">0.0</span>
+                  <span class="percent-symbol">%</span>
+                  <span class="percent-label">Current Attendance</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Target vs Current Mini Progress Bar -->
+            <div class="progress-bar-container">
+              <div class="progress-bar-labels">
+                <span>0%</span>
+                <span id="target-percentage-label">Target: 75%</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div id="progress-bar-current" class="progress-bar-fill current-fill"></div>
+                <div id="progress-bar-target" class="progress-bar-target-marker"></div>
+              </div>
+            </div>
+
+            <!-- Recommendation Message Card -->
+            <div id="recommendation-box" class="recommendation-box">
+              <!-- Dynamically populated calculation message -->
+              <h3 id="recommendation-heading">Recommendation</h3>
+              <p id="recommendation-detail">You can bunk classes.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-stats">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span class="visitor-text">
+          <strong id="visitor-count">...</strong> students have planned their sessions with BunkMate
+        </span>
+      </div>
+      <p class="disclaimer">Estimates only — check your institution's exact attendance policy.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

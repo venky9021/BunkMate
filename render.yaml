@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bunkmate-attendance
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        placeholder: "Enter your MongoDB Atlas Connection String"

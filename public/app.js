@@ -25,13 +25,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const recDetail = document.getElementById('recommendation-detail');
   
   const validationError = document.getElementById('validation-error');
-  const visitorCountEl = document.getElementById('visitor-count');
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
 
   // App State
   let targetPercentage = 75; // Default target
   let hasShownResults = false;
-  let isIncrementing = false;
 
   // Initialize Theme
   const savedTheme = localStorage.getItem('bunkmate-theme') || 'dark-theme';
@@ -71,8 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Fetch initial visitor counter
-  fetchVisitorCount();
+
 
   // Input Listeners for Live Calculation
   conductedInput.addEventListener('input', calculateAttendance);
@@ -88,8 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isValid) {
       // Scroll and reveal results section
       revealResults();
-      // Increment visitor counter
-      incrementVisitorCount();
     }
   });
 
@@ -330,51 +325,4 @@ document.addEventListener('DOMContentLoaded', () => {
     resultsCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  // VISITOR COUNTER API INTERACTIONS
-  
-  // 1. Get current count
-  function fetchVisitorCount() {
-    fetch('/api/counter')
-      .then(res => res.json())
-      .then(data => {
-        if (data && typeof data.count === 'number') {
-          visitorCountEl.textContent = formatCount(data.count);
-        } else {
-          visitorCountEl.textContent = '1,240+'; // Fallback
-        }
-      })
-      .catch(err => {
-        console.error('Error fetching visitor counter:', err);
-        visitorCountEl.textContent = '1,240+'; // Fallback
-      });
-  }
-
-  // 2. Increment visitor count
-  function incrementVisitorCount() {
-    // Check local sessionStorage and in-progress flag to avoid redundant server hits in the same session
-    if (isIncrementing || sessionStorage.getItem('bunkmate_counted') === 'true') {
-      return;
-    }
-    isIncrementing = true;
-
-    fetch('/api/counter/increment', { method: 'POST' })
-      .then(res => res.json())
-      .then(data => {
-        isIncrementing = false;
-        if (data && typeof data.count === 'number') {
-          visitorCountEl.textContent = formatCount(data.count);
-          // Set local session flag so we don't post again in the same tab session
-          sessionStorage.setItem('bunkmate_counted', 'true');
-        }
-      })
-      .catch(err => {
-        isIncrementing = false;
-        console.error('Error incrementing visitor counter:', err);
-      });
-  }
-
-  // Simple number formatter (e.g. 1240 -> "1,240")
-  function formatCount(num) {
-    return new Intl.NumberFormat().format(num);
-  }
 });
